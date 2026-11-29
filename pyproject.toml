@@ -1,6 +1,12 @@
 [project]
 name = "parkseg-benchmark"
 version = "0.1.0"
+description = "Reproducible research tools for parking lot segmentation and geospatial evaluation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rana Jahanzaib" }]
+keywords = ["remote sensing", "semantic segmentation", "geospatial", "research benchmark"]
 requires-python = ">=3.12"
 dependencies = [
     "albumentations>=2.0.8",
