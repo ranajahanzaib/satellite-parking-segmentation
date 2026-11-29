@@ -1,0 +1,21 @@
+{
+  "model_id": "segformer-b0-rgb",
+  "epochs": 10,
+  "batch_size": 4,
+  "input_size": 256,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "loss_name": "cross_entropy",
+  "focal_alpha": 0.25,
+  "focal_gamma": 2.0,
+  "tversky_alpha": 0.5,
+  "tversky_beta": 0.5,
+  "loss_smooth": 1.0,
+  "freeze_encoder": false,
+  "validation_fraction": 0.2,
+  "seed": 17,
+  "max_samples": null,
+  "threshold": 0.5,
+  "use_pretrained_encoder": false,
+  "nir_init": "mean"
+}
