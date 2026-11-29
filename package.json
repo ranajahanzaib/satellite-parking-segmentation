@@ -1,0 +1,1 @@
+{"name":"parkseg-benchmark","private":true,"packageManager":"pnpm@10.6.3","scripts":{"dev":"pnpm --dir apps/web dev","build":"pnpm --dir apps/web build","typecheck":"pnpm --dir apps/web typecheck"}}

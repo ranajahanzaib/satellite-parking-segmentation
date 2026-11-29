@@ -1,0 +1,57 @@
+[project]
+name = "parkseg-benchmark"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "albumentations>=2.0.8",
+    "datasets>=5.2.0",
+    "duckdb>=2.0.1",
+    "fastapi>=0.165.0",
+    "geopandas>=1.2.0",
+    "httpx>=0.29.0",
+    "mlflow>=3.18.0",
+    "numpy>=2.5.5",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pandas>=3.1.1",
+    "pillow>=13.0.0",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "pyproj>=3.8.0",
+    "rasterio>=1.5.2",
+    "rich>=15.0.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "shapely>=2.2.0",
+    "structlog>=26.1.0",
+    "torch>=2.15.0",
+    "torchmetrics>=1.9.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.24.1",
+    "typer>=0.29.3",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+parkseg = "parkseg.cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parkseg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
