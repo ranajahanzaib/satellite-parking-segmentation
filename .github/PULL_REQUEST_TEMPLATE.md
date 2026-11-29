@@ -1,4 +1,4 @@
-Fixes #<issue_number_goes_here>
+Related issue: <!-- add an issue number or remove this line -->
 
 > It's a good idea to open an issue first for discussion.
 
@@ -7,4 +7,4 @@ A brief summary of what this PR does and why.
 
 - [ ] Tests pass
 - [ ] README updated if needed
-- [ ] No breaking changes (or described below)
+- [ ] Breaking changes are described below, if applicable
