@@ -1,0 +1,233 @@
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  justify-self: end;
+  padding: 10px;
+  border: 1px solid #36413b;
+  background: #131a17;
+  border-radius: 7px;
+  box-shadow: 0 15px 48px #0005;
+  transform: perspective(1000px) rotateY(-3deg) rotateX(1deg);
+}
+.header,
+.footer {
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #94a095;
+  font: 8px var(--mono);
+  letter-spacing: 0.55px;
+  padding: 0 3px;
+}
+.comparison {
+  height: 270px;
+  position: relative;
+  overflow: hidden;
+  background: #090d0b;
+  border: 1px solid #29332e;
+  isolation: isolate;
+}
+.rgb,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.rgb {
+  z-index: 0;
+}
+.overlay {
+  z-index: 1;
+  opacity: 0.82;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.divider {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #d2ecd1;
+  box-shadow: 0 0 10px #000b;
+  pointer-events: none;
+}
+.divider span {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  left: -13px;
+  top: calc(50% - 13px);
+  border: 1px solid #d2ecd1;
+  border-radius: 50%;
+  background: #18241e;
+  box-shadow: 0 2px 9px #0009;
+}
+.divider span:before,
+.divider span:after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 5px;
+  height: 8px;
+  border-top: 1px solid #d2ecd1;
+  border-bottom: 1px solid #d2ecd1;
+}
+.divider span:before {
+  left: 6px;
+  border-left: 1px solid #d2ecd1;
+}
+.divider span:after {
+  right: 6px;
+  border-right: 1px solid #d2ecd1;
+}
+.range {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.range:focus-visible {
+  opacity: 0.01;
+  outline: 2px solid #b6df91;
+  outline-offset: -3px;
+}
+.tag {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  padding: 5px 6px;
+  border: 1px solid #ffffff30;
+  background: #080d0bd9;
+  color: #eff5ef;
+  font: 7px var(--mono);
+  letter-spacing: 0.55px;
+  pointer-events: none;
+}
+.rgbTag {
+  left: 10px;
+}
+.overlayTag {
+  right: 10px;
+}
+.samplePicker select {
+  max-width: 190px;
+  border: 0;
+  background: transparent;
+  color: #c3d0c5;
+  font: 8px var(--mono);
+  text-align: right;
+  outline: none;
+}
+.samplePicker option {
+  background: #111817;
+  color: #e9efeb;
+}
+.modes {
+  display: flex;
+  gap: 3px;
+}
+.modes button {
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #829087;
+  font: 8px var(--mono);
+  cursor: pointer;
+}
+.modes button:hover,
+.modes button:focus-visible {
+  border-color: #51664c;
+  color: #dce9d8;
+  outline: none;
+}
+.modes button.active {
+  border-color: #526747;
+  background: #1e2a20;
+  color: #d5edc1;
+}
+.empty {
+  min-height: 327px;
+  display: flex;
+  flex-direction: column;
+}
+.emptyMessage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+  color: #87958a;
+  background: radial-gradient(ellipse at center, #22302780, transparent 68%);
+  font-size: 10px;
+}
+.emptyMessage svg {
+  color: #adcf8d;
+}
+.emptyMessage b {
+  color: #d9e3d8;
+  font: 500 13px var(--display);
+}
+.emptyMessage span {
+  max-width: 260px;
+  line-height: 1.5;
+}
+.emptyMessage code {
+  margin-top: 2px;
+  color: #b9d79e;
+  font: 9px var(--mono);
+}
+.empty .footer {
+  border-top: 1px solid #29332e;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 1080px) {
+  .card {
+    transform: none;
+  }
+}
+@media (max-width: 640px) {
+  .card {
+    padding: 7px;
+  }
+  .comparison {
+    height: 220px;
+  }
+  .header,
+  .footer {
+    font-size: 7px;
+  }
+  .samplePicker select {
+    max-width: 142px;
+    font-size: 7px;
+  }
+  .tag {
+    font-size: 6px;
+  }
+  .empty {
+    min-height: 277px;
+  }
+}
